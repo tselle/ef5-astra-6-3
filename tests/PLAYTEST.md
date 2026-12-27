@@ -1,0 +1,21 @@
+# Emberfall playtest notes
+
+`node tests/check.cjs` checks the content registries, sample files, grid connectivity, generated floor counts and stair returns, selected rule calculations, and save and import failures. It does not play the game. Run it from the project root; it uses only Node's standard library.
+
+## Browser checks
+
+These were performed in Chromium. Tests included real page controls, scripted key presses, and, for specific edge cases, setting up the party, encounters and dice in the page. No test commands are installed by the game.
+
+- Launched `index.html` directly and from a local Python static server. On an empty origin, Continue and Load were disabled. Created a six-hero party, walked from the start at 08:00 with 40 gp, opened Map and verified that movement stayed blocked, then opened Menu and saw Resume focused.
+- Completed the four saga adventures across play sessions, including reporting Skarrik, the transition from Hollow to Coldharrow, defeat and reload, the Iron King, the Raven Keep gate and the final hall report at Fort Ravel. Also played the imported Toll-House through its epilogue. Auto handled many fights. Tested the Vaults stair again with a Knock scroll, including the return onto the stair and the next step through the unlocked door.
+- Completed `adv1_1`, `adv2_1`, `adv3_1`, `adv4_1` and `adv5_1` with new companies. A scripted player walked to each hall, accepted work, found the lair, used Auto in combat, returned and received the Adventure complete prompt.
+- Loaded all 54 built-in adventures and inspected their starting saves and hero exports. Rendered all 222 maps, checked deployed groups for duplicate or blocked squares and inadequate height at their centers, and rendered wilderness encounter views. This is not a full playthrough of every map.
+- At 390×844, tapped the right pad once, waited a second and observed a single quarter turn. Checked the preference after reload. Also examined layouts at 568×320, 820×1180 and desktop sizes. At 568×320, panned the tactical board, tapped to preview the second rat, and tapped again to commit Magic Missile. The first tap preserved the copy, the second consumed it and hit the selected rat.
+- Tested Lay on Hands cancel and an out-of-range confirmation, then healed Seraphine from 7 to 9 HP. Spending persisted through victory and a manual save/load; a completed rest restored the power. A half-used wand spent a charge, not a memorized spell. Dropped a five-charge wand, changed maps, saved, copied the slot, loaded the copy, returned and picked up the same five-charge item.
+- Ran a controlled battle selection/targeting smoke test for each of the 71 battle spells. Seventy consumed a ready copy on the first pass. Remove Paralysis declined the uninjured test party and then worked on Aldric after a ghoul paralyzed him in a separate controlled fight. This checks dispatch, not every spell's saving throws, graphics or secondary effects. Replayed a seeded Skarrik fight at Normal, Fast and Instant. All three used 83 random draws and produced matching logs, party HP, XP and gold.
+- With one wounded fighter at 0/12 and one cleric, pinned Cure Light to 4. Field recovery completed three rests in 24 hours. The inn completed two for 4 gp. Interruption on the second field attempt left the fighter at 9 HP, with one completed rest and the second cure spent, and opened one encounter.
+- Exported and reimported a level-nine company with a dead member, partially used device and markup-like name. Hero records matched, death and charges remained, the name displayed literally, and duplicate skip/copy behaved differently. Installed a second copy of the saga, checked its namespaced map and deed IDs, then restored it from an embedded campaign in a save. The same save without the required campaign was refused. The completed Ravenmoor save also round-tripped through a manual slot.
+
+## Coverage limits
+
+This was not a test on physical phones, iOS Safari, Firefox or Edge. No independent third-party implementation was available for file interchange. Not all adventure routes, gear combinations, AI choices, status interactions, camera angles or animation frames were checked. The art is procedural and stylized; some attacks, spells and landmarks use shared presentation rather than individually choreographed motion.
